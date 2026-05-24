@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kunyah.id — Langsing Dengan Mengunyah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #DC2626;
+    --red-dark: #B01515;
+    --red-darker: #7F1010;
+    --yellow: #FFD028;
+    --yellow-soft: #FFF3B0;
+    --cream: #FFF8EE;
+    --cream-2: #FBEFD9;
+    --ink: #0E0B07;
+    --muted: #5B544A;
+    --line: #E9DFCB;
+    --green: #198754;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, .display { font-family: "Montserrat", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== Urgency Bar ===== */
+  .urgency {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ink); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; padding: 12px 20px;
+    font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
+    border-bottom: 2px solid var(--red);
+  }
+  .urgency .pulse { width: 8px; height: 8px; background: var(--red); border-radius: 999px; box-shadow: 0 0 0 0 rgba(220,38,38,0.7); animation: pulse 1.4s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+    100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  }
+  .urgency .countdown { display: inline-flex; gap: 6px; font-variant-numeric: tabular-nums; }
+  .urgency .countdown b { background: var(--red); padding: 4px 8px; border-radius: 4px; min-width: 36px; text-align: center; display: inline-block; font-size: 13px; }
+  .urgency .countdown small { opacity: 0.6; font-weight: 600; font-size: 11px; margin-left: 4px; }
+  @media (max-width: 640px) {
+    .urgency { font-size: 12px; padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+    .urgency .hide-sm { display: none; }
+  }
+
+  /* ===== Nav ===== */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; border-bottom: 1px solid var(--line);
+    background: var(--cream);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: "Montserrat"; font-weight: 800; font-size: 22px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--red); border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 18px; }
+  .nav-cta { background: var(--red); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: transform 0.15s, background 0.15s; }
+  .nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+  @media (max-width: 640px) { .nav { padding: 14px 18px; } .logo { font-size: 18px; } }
+
+  /* ===== Container ===== */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 18px; } }
+
+  /* ===== Hero ===== */
+  .hero { padding: 64px 0 88px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero { padding: 40px 0 56px; } }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .eyebrow .dot { width: 6px; height: 6px; background: var(--red); border-radius: 999px; }
+  .hero h1 {
+    font-size: clamp(36px, 5.4vw, 68px);
+    line-height: 0.98; font-weight: 900;
+    margin: 22px 0 18px;
+    text-wrap: balance;
+  }
+  .hero h1 .ink-block {
+    background: var(--ink); color: var(--cream);
+    padding: 0 10px; display: inline-block; transform: rotate(-1deg);
+    box-shadow: 4px 4px 0 var(--red);
+    margin: 4px 0;
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero h1 .underline { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 8px; text-underline-offset: 2px; }
+  .hero p.lead { font-size: 18px; line-height: 1.55; color: var(--muted); margin: 0 0 28px; max-width: 540px; }
+  .hero-stats { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+  .stat .num { font-family: "Montserrat"; font-weight: 900; font-size: 32px; color: var(--red); line-height: 1; }
+  .stat .lbl { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+
+  /* CTA Buttons */
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--red); color: #fff;
+    padding: 18px 28px; border-radius: 14px;
+    font-weight: 800; font-size: 17px; letter-spacing: 0.01em;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 6px 0 var(--red-darker), 0 12px 24px rgba(220,38,38,0.25);
+    transition: transform 0.12s, box-shadow 0.12s;
+    text-transform: uppercase;
+  }
+  .btn-primary:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--red-darker), 0 8px 16px rgba(220,38,38,0.3); }
+  .btn-primary:active { transform: translateY(6px); box-shadow: 0 0 0 var(--red-darker), 0 0 0 rgba(0,0,0,0); }
+  .btn-primary .arr { transition: transform 0.15s; }
+  .btn-primary:hover .arr { transform: translateX(3px); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    padding: 14px 18px; font-weight: 700; font-size: 15px;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-ghost .play {
+    width: 36px; height: 36px; border-radius: 999px; background: var(--ink); color: #fff;
+    display: grid; place-items: center;
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover .play { background: var(--red); }
+
+  .micro-trust { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .micro-trust .avatars { display: flex; }
+  .micro-trust .avatars span {
+    width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--cream);
+    margin-left: -8px; display: grid; place-items: center; font-weight: 800; font-size: 11px; color: #fff;
+  }
+  .micro-trust .avatars span:first-child { margin-left: 0; }
+
+  /* Hero image */
+  .hero-media { position: relative; }
+  .hero-frame {
+    position: relative;
+    border-radius: 24px; overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: 18px 18px 0 var(--ink), 26px 26px 60px rgba(0,0,0,0.12);
+    background: var(--cream-2);
+  }
+  .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .play-overlay {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    background: linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0));
+  }
+  .play-btn {
+    width: 92px; height: 92px; border-radius: 999px;
+    background: rgba(255,255,255,0.95); color: var(--red);
+    display: grid; place-items: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: transform 0.18s, background 0.18s;
+  }
+  .play-btn:hover { transform: scale(1.08); background: var(--red); color: #fff; }
+  .badge-sticker {
+    position: absolute; top: -22px; right: -22px;
+    width: 130px; height: 130px;
+    background: var(--yellow); color: var(--ink);
+    border-radius: 999px;
+    display: grid; place-items: center;
+    font-family: "Montserrat"; font-weight: 900;
+    text-align: center; line-height: 1.05;
+    font-size: 14px;
+    transform: rotate(8deg);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    animation: wobble 4s ease-in-out infinite;
+  }
+  @keyframes wobble { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-4deg); } }
+  .badge-sticker b { font-size: 32px; display: block; color: var(--red); }
+  @media (max-width: 640px) {
+    .hero-frame { box-shadow: 10px 10px 0 var(--ink); }
+    .badge-sticker { width: 100px; height: 100px; font-size: 11px; top: -14px; right: -10px; }
+    .badge-sticker b { font-size: 24px; }
+    .play-btn { width: 72px; height: 72px; }
+  }
+
+  /* ===== Problem Hook ===== */
+  .problem {
+    background: var(--ink); color: var(--cream);
+    padding: 96px 0; position: relative; overflow: hidden;
+  }
+  .problem::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  .problem-inner { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; text-align: center; }
+  .problem h2 {
+    font-size: clamp(32px, 4.8vw, 58px);
+    line-height: 1.04; font-weight: 900; margin: 0 0 28px;
+    text-wrap: balance;
+  }
+  .problem h2 .scribble { color: var(--yellow); position: relative; display: inline-block; }
+  .problem h2 .scribble::after {
+    content: ""; position: absolute; left: -4%; right: -4%; bottom: -8px; height: 14px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'><path d='M2 8 Q 50 0, 100 7 T 198 6' stroke='%23DC2626' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") no-repeat;
+    background-size: 100% 100%;
+  }
+  .problem h2 .red { color: var(--red); }
+  .problem .answer {
+    background: var(--cream); color: var(--ink);
+    border-radius: 22px;
+    padding: 44px 36px;
+    margin-top: 40px;
+    box-shadow: 12px 12px 0 var(--red);
+    text-align: left;
+  }
+  .problem .answer .tag { display: inline-block; background: var(--red); color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .problem .answer h3 { font-size: clamp(22px, 3vw, 32px); margin: 14px 0 14px; font-weight: 800; line-height: 1.15; }
+  .problem .answer p { font-size: 16px; line-height: 1.6; color: var(--muted); margin: 0; }
+  .problem .answer .signature { margin-top: 22px; display: flex; align-items: center; gap: 12px; padding-top: 22px; border-top: 1px dashed var(--line); }
+  .problem .answer .signature img { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; }
+  .problem .answer .signature .name { font-weight: 800; font-size: 15px; }
+  .problem .answer .signature .role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .problem-bullets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  @media (max-width: 760px) { .problem-bullets { grid-template-columns: 1fr; } .problem .answer { padding: 28px 22px; box-shadow: 8px 8px 0 var(--red); } }
+  .pbullet {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 22px;
+    text-align: left;
+  }
+  .pbullet .x { width: 32px; height: 32px; border-radius: 8px; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 900; margin-bottom: 12px; }
+  .pbullet h4 { font-size: 16px; font-weight: 800; margin: 0 0 6px; color: #fff; }
+  .pbullet p { font-size: 13px; line-height: 1.55; color: rgba(255,248,238,0.65); margin: 0; }
+
+  /* ===== Mid CTA (yellow band) ===== */
+  .mid-cta {
+    background: var(--yellow);
+    padding: 64px 0;
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .mid-cta::before, .mid-cta::after {
+    content: "★ DAFTAR SEKARANG ★ KUOTA TERBATAS ★ GRATIS 100% ★ DAFTAR SEKARANG ★ KUOTA TERBATAS ★ GRATIS 100% ";
+    position: absolute; left: 0; right: 0;
+    font-family: "Montserrat"; font-weight: 900; font-size: 14px; letter-spacing: 0.2em;
+    white-space: nowrap;
+    color: var(--ink);
+    opacity: 0.4;
+  }
+  .mid-cta::before { top: 6px; }
+  .mid-cta::after { bottom: 6px; }
+  .mid-cta-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 760px) { .mid-cta-inner { grid-template-columns: 1fr; text-align: center; } }
+  .mid-cta h3 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900; line-height: 1.05; margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .mid-cta p { font-size: 16px; line-height: 1.55; margin: 0; max-width: 520px; }
+  .mid-cta .seats { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; font-weight: 800; font-size: 14px; }
+  .mid-cta .seats .num-left { color: var(--red); font-family: "Montserrat"; font-size: 24px; }
+  .mid-cta .bar { width: 100%; height: 10px; background: rgba(0,0,0,0.15); border-radius: 999px; overflow: hidden; margin-top: 14px; }
+  .mid-cta .bar > span { display: block; height: 100%; background: var(--red); width: 87%; border-radius: 999px; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2); }
+  .mid-cta .small { font-size: 12px; color: rgba(0,0,0,0.55); margin-top: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ===== Testimoni strip ===== */
+  .testi { padding: 80px 0; }
+  .testi-head { text-align: center; margin-bottom: 40px; }
+  .testi-head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; margin: 12px 0 8px; line-height: 1.05; }
+  .testi-head .label { display: inline-flex; gap: 4px; }
+  .testi-head .label span { color: #F59E0B; font-size: 20px; }
+  .testi-head p { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 880px) { .testi-grid { grid-template-columns: 1fr; } }
+  .tcard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px; padding: 24px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .tcard .stars { color: #F59E0B; font-size: 16px; letter-spacing: 1px; }
+  .tcard blockquote { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .tcard blockquote b { background: var(--yellow-soft); padding: 1px 4px; border-radius: 3px; }
+  .tcard .who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+  .tcard .who .av {
+    width: 44px; height: 44px; border-radius: 999px;
+    display: grid; place-items: center;
+    font-weight: 800; color: #fff;
+  }
+  .tcard .who .meta { line-height: 1.2; }
+  .tcard .who .meta .n { font-weight: 800; font-size: 14px; }
+  .tcard .who .meta .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tcard .result { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--green); font-size: 13px; }
+
+  /* ===== Final CTA ===== */
+  .final { padding: 96px 0 80px; background: var(--cream-2); position: relative; overflow: hidden; }
+  .final-card {
+    background: var(--red); color: #fff;
+    border-radius: 28px;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(220,38,38,0.3);
+  }
+  .final-card::before {
+    content: ""; position: absolute; right: -100px; top: -100px;
+    width: 360px; height: 360px; border-radius: 999px;
+    background: var(--red-darker); opacity: 0.5;
+  }
+  .final-card::after {
+    content: ""; position: absolute; left: -80px; bottom: -120px;
+    width: 280px; height: 280px; border-radius: 999px;
+    background: var(--red-dark); opacity: 0.5;
+  }
+  .final-inner { position: relative; z-index: 1; max-width: 720px; }
+  .final-card h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900; line-height: 1; margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .final-card h2 .hl { background: var(--yellow); color: var(--ink); padding: 2px 10px; display: inline-block; transform: rotate(-1deg); }
+  .final-card p { font-size: 17px; line-height: 1.55; opacity: 0.95; margin: 0 0 28px; max-width: 540px; }
+  .final-card .btn-primary {
+    background: var(--yellow); color: var(--ink);
+    box-shadow: 0 6px 0 #BFA01D, 0 12px 24px rgba(0,0,0,0.2);
+  }
+  .final-card .btn-primary:hover { box-shadow: 0 4px 0 #BFA01D, 0 8px 16px rgba(0,0,0,0.25); }
+  .final-card .checklist { display: grid; gap: 10px; margin: 28px 0 32px; }
+  .final-card .checklist li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+  .final-card .checklist .ck { width: 24px; height: 24px; border-radius: 999px; background: #fff; color: var(--red); display: grid; place-items: center; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+
+  /* ===== Footer ===== */
+  .footer { background: var(--ink); color: rgba(255,248,238,0.7); padding: 56px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+  .footer .logo { color: var(--cream); }
+  .footer p { font-size: 14px; line-height: 1.6; margin: 12px 0 0; }
+  .footer h5 { color: var(--cream); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 14px; font-family: "Plus Jakarta Sans"; }
+  .footer ul { list-style: none; padding: 0; margin: 0; }
+  .footer ul li { margin-bottom: 10px; font-size: 14px; }
+  .footer ul li a { display: inline-flex; align-items: center; gap: 8px; transition: color 0.15s; }
+  .footer ul li a:hover { color: var(--yellow); }
+  .footer-bottom { padding-top: 24px; border-top: 1px solid rgba(255,248,238,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; }
+
+  /* Floating WA button */
+  .wa-float {
+    position: fixed; bottom: 20px; right: 20px; z-index: 40;
+    background: #25D366; color: #fff;
+    padding: 14px 18px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 14px;
+    box-shadow: 0 12px 30px rgba(37,211,102,0.4);
+    transition: transform 0.15s;
+  }
+  .wa-float:hover { transform: translateY(-3px); }
+  .wa-float .ic { width: 22px; height: 22px; }
+  @media (max-width: 480px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+
+  /* ===== Modal ===== */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(8,6,3,0.7); backdrop-filter: blur(8px);
+    display: grid; place-items: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .modal {
+    background: var(--cream); border-radius: 22px;
+    width: 100%; max-width: 520px;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    animation: popIn 0.25s ease;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal.video-modal { max-width: 900px; padding: 0; overflow: hidden; background: #000; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; z-index: 2;
+    width: 36px; height: 36px; border-radius: 999px;
+    background: #fff; color: var(--ink);
+    display: grid; place-items: center;
+    transition: background 0.15s, transform 0.15s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .modal-close:hover { background: var(--red); color: #fff; transform: rotate(90deg); }
+
+  .modal h3 { font-family: "Montserrat"; font-size: 26px; font-weight: 900; margin: 0 0 6px; line-height: 1.1; }
+  .modal .sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+  .field { display: block; margin-bottom: 14px; }
+  .field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; padding: 14px 16px;
+    border: 2px solid var(--line); border-radius: 12px;
+    font-family: inherit; font-size: 15px; background: #fff;
+    transition: border-color 0.15s;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--red); }
+  .field.err input { border-color: var(--red); }
+  .field .err-msg { color: var(--red); font-size: 12px; margin-top: 4px; font-weight: 600; }
+  .progress-dots { display: flex; gap: 6px; margin-bottom: 20px; }
+  .progress-dots span { flex: 1; height: 4px; background: var(--line); border-radius: 999px; transition: background 0.2s; }
+  .progress-dots span.on { background: var(--red); }
+
+  .slot-list { display: grid; gap: 10px; margin-bottom: 8px; }
+  .slot-list label {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border: 2px solid var(--line); border-radius: 12px;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    background: #fff;
+  }
+  .slot-list label:hover { border-color: var(--ink); }
+  .slot-list label.selected { border-color: var(--red); background: #FFF1F1; }
+  .slot-list label .left { display: flex; flex-direction: column; gap: 2px; }
+  .slot-list label .day { font-weight: 800; font-size: 14px; }
+  .slot-list label .time { font-size: 13px; color: var(--muted); }
+  .slot-list label .seats-tag { font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px; background: var(--yellow-soft); color: var(--red); text-transform: uppercase; letter-spacing: 0.04em; }
+  .slot-list label.full { opacity: 0.5; cursor: not-allowed; }
+  .slot-list label.full .seats-tag { background: rgba(0,0,0,0.06); color: var(--muted); }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .modal-actions .btn-primary { flex: 1; padding: 16px; font-size: 16px; justify-content: center; }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    border: 2px solid var(--line);
+    padding: 14px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    transition: border-color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .success {
+    text-align: center; padding: 12px 0;
+  }
+  .success .badge {
+    width: 80px; height: 80px; border-radius: 999px;
+    background: var(--green); color: #fff;
+    display: grid; place-items: center; margin: 0 auto 18px;
+    animation: pop 0.4s ease;
+  }
+  @keyframes pop { 0% { transform: scale(0); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+  .success h3 { font-size: 26px; }
+  .success p { font-size: 15px; color: var(--muted); line-height: 1.55; margin: 0 0 24px; }
+  .success .info-box { background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 18px; text-align: left; margin-bottom: 20px; }
+  .success .info-box .row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+  .success .info-box .row b { font-weight: 800; }
+  .success .info-box .row + .row { border-top: 1px dashed var(--line); }
+
+  /* Video player */
+  .video-wrap {
+    position: relative; width: 100%; aspect-ratio: 16/9; background: #000;
+    display: grid; place-items: center; color: #fff;
+  }
+  .video-wrap .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+  .video-wrap .overlay-content { position: relative; z-index: 1; text-align: center; padding: 24px; }
+  .video-wrap .pbig {
+    width: 84px; height: 84px; border-radius: 999px;
+    background: var(--red); color: #fff;
+    display: grid; place-items: center;
+    margin: 0 auto 18px;
+    box-shadow: 0 0 0 8px rgba(255,255,255,0.15);
+    animation: ring 2s infinite;
+  }
+  @keyframes ring {
+    0%,100% { box-shadow: 0 0 0 8px rgba(255,255,255,0.15); }
+    50% { box-shadow: 0 0 0 16px rgba(255,255,255,0.05); }
+  }
+  .video-wrap h4 { margin: 0 0 6px; font-size: 22px; font-family: "Montserrat"; }
+  .video-wrap small { opacity: 0.7; font-size: 13px; }
+  .video-wrap.playing .pbig, .video-wrap.playing h4, .video-wrap.playing small { display: none; }
+  .video-bar { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: #0a0a0a; color: #fff; }
+  .video-bar .control { width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,0.1); display: grid; place-items: center; }
+  .video-bar .track { flex: 1; height: 4px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; }
+  .video-bar .track span { display: block; height: 100%; background: var(--red); width: 0%; transition: width 0.2s linear; }
+  .video-bar .t { font-variant-numeric: tabular-nums; font-size: 13px; opacity: 0.7; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="react">
+// === sections.jsx ===
+/* global React */
+const { useState, useEffect } = React;
+
+// ===== Icons =====
+function Icon({ name, size = 18 }) {
+  const s = size;
+  const common = { width: s, height: s, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" };
+  switch (name) {
+    case "arrow-right": return <svg {...common}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>;
+    case "play": return <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>;
+    case "check": return <svg {...common}><polyline points="20 6 9 17 4 12" /></svg>;
+    case "x": return <svg {...common}><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>;
+    case "whatsapp": return <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.4-.3.3-1 1-.9 2.4.1 1.4 1 2.8 1.2 3 .1.2 2 3.2 5 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z" /></svg>;
+    case "instagram": return <svg {...common}><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>;
+    case "tiktok": return <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3c-1 0-1.9-.4-2.6-1.1-.7-.6-1.1-1.5-1.2-2.5h-3.2v13.2c0 1.2-.9 2.1-2.1 2.1-.6 0-1.1-.2-1.5-.6-.4-.4-.6-.9-.6-1.5s.2-1.1.6-1.5c.4-.4.9-.6 1.5-.6.2 0 .4 0 .6.1V10.6c-.2 0-.4 0-.6 0-1.5 0-2.9.6-3.9 1.7-1 1-1.6 2.4-1.6 3.9 0 1.5.6 2.9 1.6 3.9 1 1 2.4 1.6 3.9 1.6 1.5 0 2.9-.6 3.9-1.6 1-1 1.6-2.4 1.6-3.9V9.5c1.2.8 2.7 1.3 4.2 1.3v-3.2c-.2 0-.4-.2-.6-.3z" /></svg>;
+    case "mail": return <svg {...common}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>;
+    case "clock": return <svg {...common}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>;
+    case "users": return <svg {...common}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+    default: return null;
+  }
+}
+
+// ===== Urgency / Countdown bar =====
+function UrgencyBar() {
+  // counts down to the next Saturday 19:00 in viewer's local time
+  const target = (() => {
+    const now = new Date();
+    const t = new Date(now);
+    const day = t.getDay();
+    const daysUntilSat = (6 - day + 7) % 7 || 7;
+    t.setDate(t.getDate() + daysUntilSat);
+    t.setHours(19, 0, 0, 0);
+    return t;
+  })();
+
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const diff = Math.max(0, target - now);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2, "0");
+
+  return (
+    <div className="urgency">
+      <span className="pulse"></span>
+      <span className="hide-sm">⚡ WEBINAR GRATIS DIMULAI DALAM</span>
+      <span>WEBINAR DIMULAI:</span>
+      <span className="countdown">
+        <b>{pad(d)}<small>HR</small></b>
+        <b>{pad(h)}<small>JM</small></b>
+        <b>{pad(m)}<small>MN</small></b>
+        <b>{pad(s)}<small>DT</small></b>
+      </span>
+    </div>
+  );
+}
+
+// ===== Nav =====
+function Nav({ onCTA }) {
+  return (
+    <nav className="nav">
+      <div className="logo">
+        <div className="logo-mark">K</div>
+        <span>Kunyah<span style={{ color: "var(--red)" }}>.id</span></span>
+      </div>
+      <button className="nav-cta" onClick={onCTA}>Daftar Webinar</button>
+    </nav>
+  );
+}
+
+// ===== Hero =====
+function Hero({ onPlay, onRegister }) {
+  return (
+    <section className="hero" data-screen-label="01 Hero">
+      <div className="wrap hero-grid">
+        <div>
+          <span className="eyebrow"><span className="dot"></span>WEBINAR GRATIS · LIVE ONLINE</span>
+          <h1>
+            LUPAKAN <span className="red">DIET EKSTREM!</span><br />
+            Mulai <span className="ink-block">LANGSING</span><br />
+            dengan <span className="underline">Mengunyah</span>.
+          </h1>
+          <p className="lead">
+            Bukan soal <b>APA</b> yang Anda makan — tapi <b>BAGAIMANA</b> cara Anda memakannya.
+            Ribuan orang berusia 25–50 sudah membuktikan: turun berat badan tanpa kelaparan, tanpa olahraga ekstrem,
+            cukup ubah cara mengunyah Anda.
+          </p>
+          <div className="btn-row">
+            <button className="btn-primary" onClick={onRegister}>
+              DAFTAR WEBINAR GRATIS <span className="arr"><Icon name="arrow-right" size={20} /></span>
+            </button>
+            <button className="btn-ghost" onClick={onPlay}>
+              <span className="play"><Icon name="play" size={14} /></span>
+              Lihat Preview (2 menit)
+            </button>
+          </div>
+          <div className="micro-trust">
+            <div className="avatars">
+              <span style={{ background: "#C2410C" }}>SR</span>
+              <span style={{ background: "#0E7490" }}>DK</span>
+              <span style={{ background: "#15803D" }}>YN</span>
+              <span style={{ background: "#7C2D12" }}>+</span>
+            </div>
+            <span><b style={{ color: "var(--ink)" }}>30.247 orang</b> sudah daftar bulan ini</span>
+          </div>
+          <div className="hero-stats">
+            <div className="stat">
+              <div className="num">7</div>
+              <div className="lbl">Protokol Hidup<br />Sehat Berkhidmat</div>
+            </div>
+            <div className="stat">
+              <div className="num">-8kg</div>
+              <div className="lbl">Rata-rata turun<br />dalam 90 hari</div>
+            </div>
+            <div className="stat">
+              <div className="num">0</div>
+              <div className="lbl">Olahraga<br />dibutuhkan</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-media">
+          <div className="hero-frame">
+            <img
+              src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&q=80"
+              alt="Healthy meal — mindful eating"
+              loading="eager"
+            />
+            <div className="play-overlay">
+              <button className="play-btn" onClick={onPlay} aria-label="Play preview video">
+                <Icon name="play" size={32} />
+              </button>
+            </div>
+          </div>
+          <div className="badge-sticker">
+            <span>GRATIS<br /><b>100%</b>NORMAL Rp 297K</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Problem Hook =====
+function ProblemHook() {
+  return (
+    <section className="problem" data-screen-label="02 Problem Hook">
+      <div className="wrap problem-inner">
+        <h2>
+          PERNAH MIKIR NGGAK?<br />
+          Gimana kalau <span className="scribble">RAHASIA</span> tubuh<br />
+          sehat & ideal itu BUKAN <span className="red">'APA'</span><br />
+          yang Anda makan, tapi <span className="red">'GIMANA'</span><br />
+          cara Anda memakannya?
+        </h2>
+
+        <div className="problem-bullets">
+          <div className="pbullet">
+            <div className="x">×</div>
+            <h4>Sudah diet ketat tetap gemuk</h4>
+            <p>Mengurangi nasi, hindari gorengan, tapi timbangan nggak gerak. Bahkan naik lagi setelah lebaran.</p>
+          </div>
+          <div className="pbullet">
+            <div className="x">×</div>
+            <h4>Olahraga keras, badan loyo</h4>
+            <p>Habis gym malah jadi lapar 2× lipat. Energi drop, mood berantakan, susah tidur.</p>
+          </div>
+          <div className="pbullet">
+            <div className="x">×</div>
+            <h4>Yo-yo terus, frustrasi</h4>
+            <p>Turun 5kg, naik 7kg. Capek nyoba detox, OCD, keto, intermittent — semua gagal di bulan ke-3.</p>
+          </div>
+        </div>
+
+        <div className="answer">
+          <span className="tag">Jawabannya 👇</span>
+          <h3>Para ahli gizi sudah lama tahu: tubuh kita didesain mengunyah <span style={{ color: "var(--red)" }}>32× per suapan</span>. Tapi rata-rata orang modern hanya 5–8×.</h3>
+          <p>
+            Akibatnya? Sinyal kenyang telat sampai ke otak. Hormon leptin tidak bekerja optimal.
+            Pankreas dipaksa kerja keras. Berat badan naik, energi turun, dan diet apapun jadi sia-sia.
+            <strong style={{ color: "var(--ink)" }}> Inilah yang kami sebut "The Power of Mengunyah".</strong>
+          </p>
+          <div className="signature">
+            <img
+              src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80"
+              alt="Ahli gizi"
+            />
+            <div>
+              <div className="name">— Tim Ahli Gizi Kunyah.id</div>
+              <div className="role">Disusun bersama praktisi gizi & dokter umum</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Mid CTA (yellow band) =====
+function MidCTA({ onRegister }) {
+  return (
+    <section className="mid-cta" data-screen-label="03 Mid CTA">
+      <div className="wrap mid-cta-inner">
+        <div>
+          <h3>JANGAN TUNGGU SAMPAI BESOK<br />UNTUK MERASA LEBIH BAIK.</h3>
+          <p>Webinar GRATIS Sabtu malam ini, 19:00 WIB. Hanya tersedia untuk 500 peserta — sisa kursi terbatas.</p>
+          <div className="bar"><span></span></div>
+          <div className="seats">
+            <span className="num-left">63</span>
+            <span>kursi terakhir dari 500</span>
+          </div>
+          <div className="small">⚠ Daftar sekarang sebelum link ditutup</div>
+        </div>
+        <div style={{ textAlign: "center" }}>
+          <button className="btn-primary" onClick={onRegister} style={{ width: "100%", justifyContent: "center", padding: "22px 24px", fontSize: 18 }}>
+            AMANKAN KURSI SAYA
+            <Icon name="arrow-right" size={20} />
+          </button>
+          <div style={{ marginTop: 12, fontSize: 12, fontWeight: 700, opacity: 0.65 }}>
+            ✓ Tanpa kartu kredit · ✓ Tanpa biaya tersembunyi
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Testimoni =====
+function Testi() {
+  const data = [
+    { name: "Sari R.", loc: "Bandung, 34", color: "#C2410C", result: "Turun 9 kg / 2 bulan", stars: 5,
+      q: "Selama ini diet aku selalu gagal di minggu ke-3. Sejak ikut webinar Kunyah.id, aku <b>tinggal ubah cara makan</b> — bukan apa yang dimakan. 9 kg hilang tanpa kelaparan." },
+    { name: "Dimas K.", loc: "Jakarta, 41", color: "#0E7490", result: "Turun 12 kg / 3 bulan", stars: 5,
+      q: "Sebagai bapak 2 anak yang super sibuk, aku <b>nggak punya waktu gym</b>. Metode ini cocok — cuma butuh fokus saat makan. Kolesterol turun, badan enteng." },
+    { name: "Yanti N.", loc: "Surabaya, 49", color: "#15803D", result: "Turun 6 kg / 6 minggu", stars: 5,
+      q: "Awalnya skeptis. Tapi setelah 2 minggu praktik 7 Protokol, <b>gula darah aku stabil</b>, dan bisa turun 6 kg tanpa minum obat pelangsing." },
+  ];
+  return (
+    <section className="testi" data-screen-label="04 Testimoni">
+      <div className="wrap">
+        <div className="testi-head">
+          <div className="label">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <h2>30.000+ orang sudah <span style={{ color: "var(--red)" }}>membuktikan</span></h2>
+          <p>Cerita nyata, tanpa skenario, tanpa fee endorse.</p>
+        </div>
+        <div className="testi-grid">
+          {data.map((t, i) => (
+            <div className="tcard" key={i}>
+              <div className="stars">{"★".repeat(t.stars)}</div>
+              <blockquote dangerouslySetInnerHTML={{ __html: `"${t.q}"` }} />
+              <div className="result">
+                <Icon name="check" size={14} />
+                <span>{t.result}</span>
+              </div>
+              <div className="who">
+                <div className="av" style={{ background: t.color }}>{t.name.split(" ").map(s => s[0]).join("")}</div>
+                <div className="meta">
+                  <div className="n">{t.name}</div>
+                  <div className="l">{t.loc} tahun</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Final CTA =====
+function FinalCTA({ onRegister }) {
+  return (
+    <section className="final" data-screen-label="05 Final CTA">
+      <div className="wrap">
+        <div className="final-card">
+          <div className="final-inner">
+            <h2>
+              JANGAN MENYERAH.<br />
+              <span className="hl">Ada kabar gembira</span><br />
+              untuk Anda semua.
+            </h2>
+            <p>
+              Webinar GRATIS "The Power of Mengunyah" — Anda akan dapat blueprint 7 Protokol Hidup Sehat
+              Berkhidmat yang sudah membantu &gt;30.000 orang turun berat badan secara permanen, tanpa diet ekstrem.
+            </p>
+            <ul className="checklist" style={{ listStyle: "none", padding: 0 }}>
+              <li><span className="ck"><Icon name="check" size={12} /></span>7 Protokol Lengkap (PDF panduan)</li>
+              <li><span className="ck"><Icon name="check" size={12} /></span>Live Q&amp;A 90 menit bersama tim ahli</li>
+              <li><span className="ck"><Icon name="check" size={12} /></span>Bonus: meal-log harian 30 hari</li>
+              <li><span className="ck"><Icon name="check" size={12} /></span>Akses komunitas WA 30.000+ alumni</li>
+            </ul>
+            <button className="btn-primary" onClick={onRegister}>
+              YA, SAYA MAU IKUT GRATIS <Icon name="arrow-right" size={20} />
+            </button>
+            <div style={{ marginTop: 16, fontSize: 13, opacity: 0.85 }}>
+              ⏰ Sabtu 19:00 WIB · 📍 Live via Zoom · 🎁 Bonus berakhir saat countdown habis
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Footer =====
+function Footer() {
+  return (
+    <footer className="footer" data-screen-label="06 Footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div>
+            <div className="logo"><div className="logo-mark">K</div><span>Kunyah<span style={{ color: "var(--red)" }}>.id</span></span></div>
+            <p>Komunitas edukasi gizi terbesar di Indonesia. Membantu Anda hidup sehat & ideal — tanpa diet ekstrem, tanpa obat pelangsing.</p>
+            <p style={{ marginTop: 16, fontSize: 12, opacity: 0.5 }}>PT Kunyah Indonesia Sehat · NIB 1234567890</p>
+          </div>
+          <div>
+            <h5>Hubungi Kami</h5>
+            <ul>
+              <li><a href="#" onClick={e => e.preventDefault()}><Icon name="whatsapp" size={16} />WhatsApp Admin: +62 812-3456-789</a></li>
+              <li><a href="#" onClick={e => e.preventDefault()}><Icon name="mail" size={16} />halo@kunyah.id</a></li>
+              <li><a href="#" onClick={e => e.preventDefault()}><Icon name="clock" size={16} />Senin–Sabtu, 09:00–18:00 WIB</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Ikuti Kami</h5>
+            <ul>
+              <li><a href="#" onClick={e => e.preventDefault()}><Icon name="instagram" size={16} />@kunyah.id</a></li>
+              <li><a href="#" onClick={e => e.preventDefault()}><Icon name="tiktok" size={16} />@kunyah.id</a></li>
+              <li><a href="#" onClick={e => e.preventDefault()}><Icon name="whatsapp" size={16} />Komunitas Alumni</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <div>© 2026 Kunyah.id. All rights reserved.</div>
+          <div>Syarat & Ketentuan · Kebijakan Privasi</div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ===== Floating WA =====
+function WAFloat() {
+  return (
+    <a className="wa-float" href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
+      <span className="ic"><Icon name="whatsapp" size={22} /></span>
+      <span>Chat Admin</span>
+    </a>
+  );
+}
+
+Object.assign(window, { Icon, UrgencyBar, Nav, Hero, ProblemHook, MidCTA, Testi, FinalCTA, Footer, WAFloat });
+
+
+// === modals.jsx ===
+/* global React, Icon */
+const { useState: useStateM, useEffect: useEffectM, useRef: useRefM } = React;
+
+// ===== Video Modal =====
+function VideoModal({ onClose }) {
+  const [playing, setPlaying] = useStateM(false);
+  const [progress, setProgress] = useStateM(0);
+  const [elapsed, setElapsed] = useStateM(0);
+  const total = 132; // 2:12
+
+  useEffectM(() => {
+    if (!playing) return;
+    const id = setInterval(() => {
+      setElapsed(e => {
+        const next = Math.min(e + 1, total);
+        setProgress((next / total) * 100);
+        if (next >= total) clearInterval(id);
+        return next;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  // Esc to close
+  useEffectM(() => {
+    const onKey = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal video-modal" onClick={e => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose} aria-label="Close"><Icon name="x" size={18} /></button>
+        <div className={`video-wrap ${playing ? "playing" : ""}`}>
+          <img className="poster" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80" alt="" />
+          {!playing && (
+            <div className="overlay-content">
+              <button className="pbig" onClick={() => setPlaying(true)} aria-label="Play">
+                <Icon name="play" size={32} />
+              </button>
+              <h4>The Power of Mengunyah — Preview</h4>
+              <small>Durasi 2:12 · Bahasa Indonesia</small>
+            </div>
+          )}
+          {playing && (
+            <div className="overlay-content" style={{ opacity: 0.85 }}>
+              <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 28, marginBottom: 8 }}>
+                "Bukan APA, tapi <span style={{ color: "var(--yellow)" }}>BAGAIMANA</span>."
+              </div>
+              <div style={{ opacity: 0.7, fontSize: 14 }}>— Cuplikan 0:32</div>
+            </div>
+          )}
+        </div>
+        <div className="video-bar">
+          <button className="control" onClick={() => setPlaying(p => !p)} aria-label={playing ? "Pause" : "Play"}>
+            {playing
+              ? <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
+              : <Icon name="play" size={14} />}
+          </button>
+          <div className="t">{fmt(elapsed)}</div>
+          <div className="track"><span style={{ width: `${progress}%` }} /></div>
+          <div className="t">{fmt(total)}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ===== Register Modal (multi-step) =====
+function RegisterModal({ onClose }) {
+  const [step, setStep] = useStateM(1);
+  const [form, setForm] = useStateM({ nama: "", wa: "", email: "", goal: "Turun berat badan", slot: "" });
+  const [errs, setErrs] = useStateM({});
+
+  // Esc to close (only if not on success)
+  useEffectM(() => {
+    const onKey = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const slots = [
+    { id: "sat-19", day: "Sabtu malam ini", time: "19:00 – 21:00 WIB · Live Zoom", tag: "TINGGAL 63 KURSI", full: false },
+    { id: "sun-10", day: "Minggu pagi", time: "10:00 – 12:00 WIB · Live Zoom", tag: "TERSEDIA", full: false },
+    { id: "sun-19", day: "Minggu malam", time: "19:00 – 21:00 WIB · Live Zoom", tag: "PENUH", full: true },
+  ];
+
+  function validateStep1() {
+    const e = {};
+    if (!form.nama.trim() || form.nama.trim().length < 2) e.nama = "Nama lengkap minimal 2 huruf";
+    if (!/^(\+?62|0)8[0-9]{8,12}$/.test(form.wa.replace(/[-\s]/g, ""))) e.wa = "Nomor WhatsApp Indonesia tidak valid";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Email tidak valid";
+    setErrs(e);
+    return Object.keys(e).length === 0;
+  }
+
+  function next() {
+    if (step === 1 && !validateStep1()) return;
+    if (step === 2 && !form.slot) {
+      setErrs({ slot: "Pilih jadwal webinar dulu" });
+      return;
+    }
+    setErrs({});
+    setStep(s => s + 1);
+  }
+  function back() { setErrs({}); setStep(s => Math.max(1, s - 1)); }
+
+  const selectedSlot = slots.find(s => s.id === form.slot);
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose} aria-label="Close"><Icon name="x" size={18} /></button>
+
+        {step < 3 && (
+          <div className="progress-dots">
+            <span className={step >= 1 ? "on" : ""}></span>
+            <span className={step >= 2 ? "on" : ""}></span>
+          </div>
+        )}
+
+        {step === 1 && (
+          <>
+            <h3>Daftar Webinar GRATIS</h3>
+            <p className="sub">Isi data diri Anda — kami kirim link Zoom ke WhatsApp.</p>
+            <div className={`field ${errs.nama ? "err" : ""}`}>
+              <label>Nama Lengkap</label>
+              <input value={form.nama} onChange={e => setForm({ ...form, nama: e.target.value })} placeholder="Contoh: Sari Rahmawati" />
+              {errs.nama && <div className="err-msg">{errs.nama}</div>}
+            </div>
+            <div className={`field ${errs.wa ? "err" : ""}`}>
+              <label>Nomor WhatsApp (Aktif)</label>
+              <input value={form.wa} onChange={e => setForm({ ...form, wa: e.target.value })} placeholder="08xxxxxxxxxx" inputMode="tel" />
+              {errs.wa && <div className="err-msg">{errs.wa}</div>}
+            </div>
+            <div className={`field ${errs.email ? "err" : ""}`}>
+              <label>Email</label>
+              <input value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="nama@email.com" type="email" />
+              {errs.email && <div className="err-msg">{errs.email}</div>}
+            </div>
+            <div className="field">
+              <label>Tujuan Utama Anda</label>
+              <select value={form.goal} onChange={e => setForm({ ...form, goal: e.target.value })}>
+                <option>Turun berat badan</option>
+                <option>Atasi gula darah / pra-diabetes</option>
+                <option>Kolesterol & jantung lebih sehat</option>
+                <option>Energi & fokus harian</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div className="modal-actions">
+              <button className="btn-primary" onClick={next}>
+                LANJUT PILIH JADWAL <Icon name="arrow-right" size={18} />
+              </button>
+            </div>
+          </>
+        )}
+
+        {step === 2 && (
+          <>
+            <h3>Pilih Jadwal Webinar</h3>
+            <p className="sub">Hai <b>{form.nama.split(" ")[0]}</b>! Pilih sesi yang paling pas untuk Anda.</p>
+            <div className="slot-list">
+              {slots.map(s => (
+                <label
+                  key={s.id}
+                  className={`${form.slot === s.id ? "selected" : ""} ${s.full ? "full" : ""}`}
+                  onClick={() => { if (!s.full) setForm({ ...form, slot: s.id }); }}
+                >
+                  <div className="left">
+                    <div className="day">{s.day}</div>
+                    <div className="time">{s.time}</div>
+                  </div>
+                  <div className="seats-tag">{s.tag}</div>
+                </label>
+              ))}
+            </div>
+            {errs.slot && <div className="err-msg" style={{ marginTop: 8 }}>{errs.slot}</div>}
+            <div className="modal-actions">
+              <button className="btn-secondary" onClick={back}>← Kembali</button>
+              <button className="btn-primary" onClick={next}>
+                AMANKAN KURSI SAYA <Icon name="arrow-right" size={18} />
+              </button>
+            </div>
+          </>
+        )}
+
+        {step === 3 && (
+          <div className="success">
+            <div className="badge"><Icon name="check" size={36} /></div>
+            <h3>Kursi Anda Sudah Diamankan! 🎉</h3>
+            <p>
+              Link Zoom & reminder sudah dikirim ke WhatsApp <b>{form.wa}</b>.<br />
+              Mohon save kontak admin agar pesan tidak masuk spam.
+            </p>
+            <div className="info-box">
+              <div className="row"><span>Nama</span><b>{form.nama}</b></div>
+              <div className="row"><span>WhatsApp</span><b>{form.wa}</b></div>
+              <div className="row"><span>Jadwal</span><b>{selectedSlot?.day}</b></div>
+              <div className="row"><span>Waktu</span><b>{selectedSlot?.time.split(" · ")[0]}</b></div>
+              <div className="row"><span>Tujuan</span><b>{form.goal}</b></div>
+            </div>
+            <a
+              className="btn-primary"
+              href="https://wa.me/6281234567890?text=Halo%20Admin%20Kunyah.id%2C%20saya%20sudah%20daftar%20webinar"
+              target="_blank" rel="noreferrer"
+              style={{ width: "100%", justifyContent: "center" }}
+            >
+              <Icon name="whatsapp" size={18} /> SAVE KONTAK ADMIN
+            </a>
+            <button className="btn-secondary" onClick={onClose} style={{ marginTop: 10, width: "100%" }}>
+              Tutup
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { VideoModal, RegisterModal });
+
+
+// === app.jsx ===
+/* global React, ReactDOM, UrgencyBar, Nav, Hero, ProblemHook, MidCTA, Testi, FinalCTA, Footer, WAFloat, VideoModal, RegisterModal */
+const { useState: useStateA, useEffect: useEffectA } = React;
+
+function App() {
+  const [videoOpen, setVideoOpen] = useStateA(false);
+  const [regOpen, setRegOpen] = useStateA(false);
+
+  // lock body scroll when a modal is open
+  useEffectA(() => {
+    const open = videoOpen || regOpen;
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [videoOpen, regOpen]);
+
+  const openRegister = () => setRegOpen(true);
+  const openVideo = () => setVideoOpen(true);
+
+  return (
+    <>
+      <UrgencyBar />
+      <Nav onCTA={openRegister} />
+      <Hero onPlay={openVideo} onRegister={openRegister} />
+      <ProblemHook />
+      <MidCTA onRegister={openRegister} />
+      <Testi />
+      <FinalCTA onRegister={openRegister} />
+      <Footer />
+      <WAFloat />
+      {videoOpen && <VideoModal onClose={() => setVideoOpen(false)} />}
+      {regOpen && <RegisterModal onClose={() => setRegOpen(false)} />}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+</body>
+</html>
